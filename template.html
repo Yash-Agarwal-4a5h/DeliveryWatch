@@ -1,0 +1,81 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeliveryWatch · Operations analytics</title>
+<style>__STYLE__</style>
+</head>
+<body>
+<aside id="rail">
+  <div class="brand"><svg width="35" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+    <path d="M2 10 18 1l16 9-16 9Z" fill="#91baff"/>
+    <path d="M2 13 16.5 21v14L2 27Z" fill="#507afa"/>
+    <path d="m19.5 21 14.5-8v14l-14.5 8Z" fill="#669bff"/>
+    <path d="m9 6 16 9v7l3-2v-7L12 4.2Z" fill="#152239"/>
+  </svg>DeliveryWatch<button id="closeNav" aria-label="Close navigation" data-icon="close"></button></div>
+  <nav aria-label="Main navigation">
+    <h3>Analytics</h3>
+    <button data-page="overview" data-icon="grid">Overview</button>
+    <button data-page="regions" data-icon="map">Regions</button>
+    <button data-page="reviews" data-icon="chat">Review insights</button>
+    <h3>Operations</h3>
+    <button data-page="orders" data-icon="box">Order explorer</button>
+    <button data-page="pipeline" data-icon="layers">Data pipeline</button>
+  </nav>
+  <div class="railfoot">
+    <button id="guide" data-icon="book">Metric guide</button>
+    <div class="source"><div><span class="light"></span><b id="dataset"></b></div><small id="coverage"></small></div>
+  </div>
+</aside>
+<div id="shade" hidden></div>
+<div class="workspace">
+  <header>
+    <div class="flex"><button id="toggle" class="plain" data-icon="panel" aria-label="Toggle navigation"></button><span class="crumb">Workspace <span>/</span></span><strong id="where"></strong></div>
+    <div class="flex"><button class="plain" id="reset" data-icon="reset">Reset filters</button><span class="divider"></span>
+    <button class="primary" id="export" data-icon="download">Export CSV</button></div>
+  </header>
+  <main>
+    <div class="toolbar">
+      <div><h1 id="title" tabindex="-1"></h1><p id="subtitle"></p></div>
+      <div class="flex filters" id="filters">
+        <label class="picker"><span data-icon="pin"></span><select id="region" aria-label="Region"><option value="">All regions</option></select><span data-icon="down"></span></label>
+        <button id="dates" data-icon="calendar"><span id="period"></span><span data-icon="down"></span></button>
+      </div>
+    </div>
+    <div id="empty" class="card" hidden><h2>No matching deliveries</h2><p>Try a wider date range or another region.</p><button id="showAll">Show all orders</button></div>
+    <div id="view"></div>
+    <section class="card" id="explorer" hidden>
+      <div class="tools">
+        <label class="picker search"><span data-icon="search"></span><input id="search" type="search" placeholder="Search ID or review" aria-label="Search ID or review"></label>
+        <select id="filter" aria-label="Order filter">
+          <option value="">All orders</option><option value="ontime">On time or early</option>
+          <option value="early">Early</option><option value="due">On due date</option>
+          <option value="late">Late only</option><option value="low">Late with 1–2 stars</option>
+          <option value="mentions">Late with 1–2 stars and delay mention</option>
+          <option value="severe">7+ days late</option><option value="revised">Multiple revisions</option>
+        </select>
+        <select id="topic" aria-label="Review topic"><option value="">All topics</option></select>
+        <select id="sort" aria-label="Sort orders"><option value="date">Latest delivery</option><option value="days">Most days late</option><option value="score">Lowest rating</option><option value="id">Order ID</option></select>
+      </div>
+      <div class="scroll"><table><thead><tr><th>Order ID</th><th>Region</th><th>Due</th><th>Delivered</th><th>Timing</th><th>Rating</th><th>Topic</th><th>Review</th></tr></thead><tbody id="orders"></tbody></table></div>
+      <div class="between paging"><span id="count" role="status"></span><div class="flex"><button id="prev">Previous</button><button id="next">Next</button></div></div>
+    </section>
+  </main>
+</div>
+<dialog id="calendar">
+  <form id="range">
+    <div class="between"><h2>Delivery dates</h2><button type="button" class="plain" aria-label="Close" data-icon="close" data-close></button></div>
+    <p id="available"></p>
+    <div class="flex presets"><button type="button" data-days="7">Last 7 days</button><button type="button" data-days="30">Last 30 days</button><button type="button" data-days="90">Last 90 days</button><button type="button" data-days="0">All dates</button></div>
+    <div class="flex dates"><label>From<input type="date" id="from" required></label><label>Through<input type="date" id="through" required></label></div>
+    <p id="warning" role="alert"></p><button class="primary">Apply dates</button>
+  </form>
+</dialog>
+<dialog id="detail"><div class="between"><h2 id="detailTitle"></h2><button class="plain" aria-label="Close" data-icon="close" data-close></button></div><div id="detailBody"></div></dialog>
+<div id="tip" role="tooltip" hidden></div>
+<script>
+const snapshot=__DATA__;
+__APP__
+</script>
+</body></html>

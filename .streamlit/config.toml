@@ -1,0 +1,30 @@
+# Compact, dual-mode dashboard theme.
+[theme]
+showWidgetBorder = true
+showSidebarBorder = true
+baseRadius = "9px"
+buttonRadius = "8px"
+baseFontSize = 14
+headingFontSizes = ["29px", "22px", "18px", "16px", "14px", "12px"]
+headingFontWeights = [700, 600, 600, 600, 500, 500]
+paddingTop = "0.5rem"
+paddingBottom = "3rem"
+
+[theme.light]
+primaryColor = "#2956d5"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f4f7fc"
+textColor = "#142138"
+borderColor = "#dbe3ef"
+chartCategoricalColors = ["#3668ed", "#ed9138", "#149979", "#8662ea", "#7087ae"]
+
+[theme.dark]
+primaryColor = "#4168dd"
+backgroundColor = "#101c32"
+secondaryBackgroundColor = "#1b2a46"
+textColor = "#f3f6ff"
+borderColor = "#405471"
+chartCategoricalColors = ["#729cff", "#ffb269", "#45d6b2", "#bca8ff", "#b2bfda"]
+
+[theme.sidebar]
+paddingTop = "1rem"

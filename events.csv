@@ -1,0 +1,8 @@
+order_id,revision,region,due,delivered,score,review
+A1,1,SP,2026-05-04,2026-05-07,1,My order arrived three days late
+A2,1,SP,2026-05-05,2026-05-04,5,Great experience
+A3,1,RJ,2026-05-06,2026-05-10,2,The box was damaged
+A4,1,RJ,2026-05-08,2026-05-09,2,Arrived late
+A4,2,RJ,2026-05-08,2026-05-08,4,Arrived on the promised date
+A1,1,SP,2026-05-04,2026-05-07,1,My order arrived three days late
+A5,1,SP,2026-05-09,2026-05-10,8,Invalid score
